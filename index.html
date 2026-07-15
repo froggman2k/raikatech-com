@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raika Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #1B2A4A;
+    --paper: #F3F4F0;
+    --paper-dim: #E8E9E3;
+    --paper-teal: #EBF0EC;
+    --amber: #E2932E;
+    --amber-dark: #C97A1B;
+    --teal: #2F6E5E;
+    --line: rgba(27,42,74,0.14);
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle, rgba(27,42,74,0.08) 1px, transparent 1.2px) 0 0/22px 22px,
+      var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .corner{ position:absolute; width:16px; height:16px; opacity:0.55; }
+  .corner.tl{ top:0; left:0; border-top:1.5px solid var(--ink); border-left:1.5px solid var(--ink); }
+  .corner.tr{ top:0; right:0; border-top:1.5px solid var(--ink); border-right:1.5px solid var(--ink); }
+  .corner.bl{ bottom:0; left:0; border-bottom:1.5px solid var(--ink); border-left:1.5px solid var(--ink); }
+  .corner.br{ bottom:0; right:0; border-bottom:1.5px solid var(--ink); border-right:1.5px solid var(--ink); }
+  .framed{ position:relative; }
+  h1,h2,h3,.display{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .mono{ font-family: 'IBM Plex Mono', monospace; }
+  a{ color: inherit; }
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  /* NAV */
+  header{
+    position: sticky; top:0; z-index: 20;
+    background: rgba(243,244,240,0.88);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .navrow{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 0;
+  }
+  .logo{ display:flex; align-items:center; }
+  .logo img{ height: 52px; width:auto; display:block; }
+  nav ul{ list-style:none; display:flex; gap:28px; margin:0; padding:0; font-family:'Space Grotesk',sans-serif; font-size:14px;}
+  nav a{ text-decoration:none; opacity:0.75; transition:opacity .15s; }
+  nav a:hover{ opacity:1; }
+  .cta-btn{
+    display:inline-block;
+    background: var(--ink);
+    color: var(--paper) !important;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding: 11px 20px;
+    border-radius: 3px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition: background .15s;
+  }
+  .cta-btn:hover{ background: var(--amber-dark); }
+
+  /* HERO */
+  .hero{ padding: 70px 0 70px; }
+  .hero-grid{ display:grid; grid-template-columns: 1fr 0.9fr; gap:50px; align-items:center; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--amber-dark);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero h1{
+    font-size: 46px;
+    line-height: 1.1;
+  }
+  .hero p.lede{
+    font-size: 18px;
+    max-width: 500px;
+    margin-top: 20px;
+    color: #3a4a68;
+  }
+  .hero-ctas{ margin-top: 32px; display:flex; gap:16px; align-items:center; }
+  .ghost-link{ font-family:'Space Grotesk',sans-serif; font-size:14px; text-decoration:underline; text-underline-offset:4px; opacity:0.7;}
+
+  /* hero illustration panel */
+  .hero-art{
+    position:relative;
+    border:1px solid var(--line);
+    background: rgba(255,255,255,0.4);
+    padding: 18px;
+    border-radius: 4px;
+  }
+  .hero-art .caption-row{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace; font-size:11px;
+    text-transform:uppercase; letter-spacing:0.05em;
+    color: var(--ink); opacity:0.55; margin-top:10px;
+  }
+  @media (max-width: 900px){
+    .hero-grid{ grid-template-columns:1fr; }
+  }
+
+  /* PAIN POINTS */
+  .pains{ padding: 60px 0 80px; background: var(--paper-dim); border-top: 2px solid var(--ink); }
+  .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:40px; }
+  .section-head .num{ font-family:'IBM Plex Mono',monospace; color: var(--teal); font-size:14px; }
+  .section-head h2{ font-size:28px; }
+  .pain-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:1px; background: var(--line); border:1px solid var(--line); }
+  .pain-card{ background: var(--paper); padding: 32px 28px; }
+  .pain-card svg{ width:30px; height:30px; }
+  .pain-card .tag{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--amber-dark); text-transform:uppercase; letter-spacing:0.06em; margin-top:14px; display:block;}
+  .pain-card h3{ font-size:20px; margin-top:10px; margin-bottom:10px; font-weight:600;}
+  .pain-card p{ font-size:15px; color:#3a4a68; margin:0;}
+
+  /* PROCESS */
+  .process{ padding: 70px 0 90px; background: var(--ink); color: var(--paper); }
+  .process .section-head h2{ color: var(--paper); }
+  .process .section-head .num{ color: var(--amber); }
+  .steps{ display:grid; grid-template-columns: repeat(3,1fr); gap:40px; position:relative; }
+  .step{ position:relative; }
+  .step{ position:relative; }
+  .step .dot{
+    width:40px; height:40px; border-radius:50%;
+    background: var(--amber); color: var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:15px;
+    margin-bottom: 22px; position:relative; z-index:2;
+  }
+  .step h3{ font-size:19px; margin-bottom:8px; }
+  .step p{ font-size:14.5px; color: rgba(243,244,240,0.72); margin:0; }
+
+  /* WHY */
+  .why{ padding: 80px 0; }
+  .why-inner{ display:grid; grid-template-columns: 1fr 1.3fr; gap:56px; align-items:start; }
+  .why blockquote{
+    margin:0; font-size:24px; line-height:1.4; font-weight:500;
+    border-left: 3px solid var(--amber); padding-left: 22px;
+  }
+  .why-copy p{ font-size:16px; color:#3a4a68; }
+
+  /* section seams: real background bands instead of thin rules */
+  .band-seam{ border-top: 2px solid var(--ink); }
+
+  /* AI SECTION */
+  .ai-section{ padding: 70px 0 80px; background: var(--paper-dim); border-top: 2px solid var(--ink); }
+  .ai-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap:56px; align-items:center; }
+  .ai-copy .section-head{ margin-bottom:22px; }
+  .ai-copy .section-head h2{ font-size:26px; line-height:1.3; }
+  .ai-copy p{ font-size:16px; color:#3a4a68; margin: 0 0 16px; }
+  .ai-copy p:last-child{ margin-bottom:0; }
+  .ai-art{
+    position:relative;
+    border:1px solid var(--line);
+    background: rgba(255,255,255,0.4);
+    padding: 18px;
+    border-radius: 4px;
+  }
+  .ai-art .caption-row{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace; font-size:11px;
+    text-transform:uppercase; letter-spacing:0.05em;
+    color: var(--ink); opacity:0.55; margin-top:10px;
+  }
+  @media (max-width: 900px){
+    .ai-grid{ grid-template-columns:1fr; }
+  }
+
+  /* CONTENT VERTICALS */
+  .verticals{ padding: 60px 0 90px; background: var(--paper-teal); border-top: 2px solid var(--ink); }
+  .vert-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:24px; }
+  .vert-card{
+    border: 1px solid var(--line);
+    background: var(--paper-dim);
+    padding: 30px;
+    border-radius: 4px;
+  }
+  .vert-card .kicker{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--teal); text-transform:uppercase; letter-spacing:0.05em; }
+  .vert-card h3{ font-size:22px; margin: 10px 0 12px; }
+  .vert-card p{ font-size:15px; color:#3a4a68; margin:0 0 16px;}
+  .vert-card a{ font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:600; text-decoration:none; color:var(--amber-dark); }
+
+  /* FOOTER / SUBSCRIBE */
+  footer{ background: var(--ink); color: var(--paper); padding: 60px 0 40px; }
+  .sub-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; padding-bottom:40px; border-bottom:1px solid rgba(243,244,240,0.15); margin-bottom:28px;}
+  .sub-row h3{ font-size:22px; max-width:420px; }
+  .sub-form{ display:flex; gap:10px; }
+  .sub-form input{
+    background: transparent; border:1px solid rgba(243,244,240,0.4); color:var(--paper);
+    padding: 12px 14px; font-family:'Source Serif 4',serif; font-size:15px; border-radius:3px; width:240px;
+  }
+  .sub-form input::placeholder{ color: rgba(243,244,240,0.5); }
+  .sub-form button{
+    background: var(--amber); color: var(--ink); border:none; font-family:'Space Grotesk',sans-serif;
+    font-weight:600; padding: 12px 20px; border-radius:3px; cursor:pointer;
+  }
+  .foot-bottom{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:12px; opacity:0.6; flex-wrap:wrap; gap:10px;}
+
+  @media (max-width: 760px){
+    .hero h1{ font-size:36px; }
+    .pain-grid{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:1fr; }
+    .why-inner{ grid-template-columns:1fr; }
+    .vert-grid{ grid-template-columns:1fr; }
+    nav ul{ display:none; }
+    .sub-form{ flex-direction:column; }
+    .sub-form input{ width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap navrow">
+    <a href="index.html" class="logo"><img src="assets/raika-logo.png" alt="Raika Technologies"></a>
+    <nav><ul>
+      <li><a href="index.html#process">Process</a></li>
+      <li><a href="theraikashow/index.html">Blog &amp; Podcast</a></li>
+      <li><a href="news-press.html">News &amp; Press</a></li>
+      <li><a href="the-team.html">Team</a></li>
+    </ul></nav>
+    <a class="cta-btn" href="contact.html">Schedule a Discovery Call</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow mono">/ from vague idea to validated plan</div>
+      <h1>You have an idea for an app, website, or software.<br>Now what?</h1>
+      <p class="lede">Raika Technologies helps non-technical business owners find out whether an idea is worth building &mdash; before spending the tens of thousands it costs to find out the hard way.</p>
+      <div class="hero-ctas">
+        <a class="cta-btn" href="contact.html">Schedule a Discovery Call</a>
+        <a class="ghost-link" href="#process">See how it works &darr;</a>
+      </div>
+    </div>
+
+    <div class="hero-art framed">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <svg viewBox="0 0 480 340" width="100%" height="auto">
+        <!-- left: sketchy napkin idea -->
+        <g stroke="#1B2A4A" stroke-opacity="0.75" fill="none" stroke-linecap="round">
+          <path d="M40 60 Q 30 40 55 35 Q 100 22 120 55 Q 135 85 100 100 Q 60 115 45 90 Q 35 72 40 60 Z" stroke-width="2"/>
+          <path d="M62 66 q 8 -10 20 -4" stroke-width="1.6"/>
+          <path d="M58 80 q 20 10 38 -2" stroke-width="1.6"/>
+          <path d="M20 140 q 60 -14 110 6" stroke-width="1.6" stroke-dasharray="1 6"/>
+          <path d="M35 175 l 70 -4 4 34 -70 6 Z" stroke-width="1.8"/>
+          <path d="M48 185 l 44 -2" stroke-width="1.2"/>
+          <path d="M48 196 l 30 -1" stroke-width="1.2"/>
+          <path d="M100 230 q 20 24 4 46" stroke-width="1.6"/>
+        </g>
+        <text x="30" y="255" font-family="IBM Plex Mono" font-size="11" fill="#1B2A4A" opacity="0.55">the idea</text>
+
+        <!-- arrow -->
+        <g stroke="#C97A1B" fill="#C97A1B">
+          <path d="M175 150 h 90" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+          <path d="M262 144 l 12 6 -12 6 z"/>
+        </g>
+        <text x="180" y="132" font-family="IBM Plex Mono" font-size="10" fill="#C97A1B" letter-spacing="1">VALIDATE</text>
+
+        <!-- right: clean blueprint plan -->
+        <g stroke="#2F6E5E" fill="none" stroke-width="1.3">
+          <rect x="300" y="40" width="150" height="100" rx="3"/>
+          <line x1="300" y1="60" x2="450" y2="60"/>
+          <line x1="316" y1="72" x2="380" y2="72"/>
+          <line x1="316" y1="86" x2="410" y2="86"/>
+          <line x1="316" y1="100" x2="360" y2="100"/>
+          <rect x="316" y="112" width="40" height="16" rx="2"/>
+          <circle cx="300" cy="40" r="2.5" fill="#2F6E5E" stroke="none"/>
+          <circle cx="450" cy="40" r="2.5" fill="#2F6E5E" stroke="none"/>
+          <circle cx="300" cy="140" r="2.5" fill="#2F6E5E" stroke="none"/>
+          <circle cx="450" cy="140" r="2.5" fill="#2F6E5E" stroke="none"/>
+
+          <rect x="320" y="170" width="150" height="90" rx="3"/>
+          <line x1="320" y1="188" x2="470" y2="188"/>
+          <line x1="336" y1="202" x2="430" y2="202"/>
+          <line x1="336" y1="216" x2="400" y2="216"/>
+          <circle cx="320" cy="170" r="2.5" fill="#2F6E5E" stroke="none"/>
+          <circle cx="470" cy="170" r="2.5" fill="#2F6E5E" stroke="none"/>
+          <circle cx="320" cy="260" r="2.5" fill="#2F6E5E" stroke="none"/>
+          <circle cx="470" cy="260" r="2.5" fill="#2F6E5E" stroke="none"/>
+
+          <!-- dimension line -->
+          <line x1="300" y1="285" x2="450" y2="285" stroke-width="1"/>
+          <line x1="300" y1="280" x2="300" y2="290" stroke-width="1"/>
+          <line x1="450" y1="280" x2="450" y2="290" stroke-width="1"/>
+        </g>
+        <text x="300" y="300" font-family="IBM Plex Mono" font-size="10" fill="#2F6E5E">v1 scope</text>
+        <text x="380" y="255" font-family="IBM Plex Mono" font-size="11" fill="#2F6E5E" opacity="0.8">the plan</text>
+      </svg>
+      <div class="caption-row"><span>fig. 01 &mdash; discovery call</span><span>output: scoped plan</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="pains">
+  <div class="wrap">
+    <div class="section-head"><span class="num mono">01</span><h2>Three ways this gets expensive fast</h2></div>
+    <div class="pain-grid framed">
+      <span class="corner tl"></span><span class="corner br"></span>
+      <div class="pain-card">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#C97A1B" stroke-width="1.6"><circle cx="16" cy="16" r="12"/><path d="M16 9v3M16 20v3M20 12.5c0-1.7-1.8-2.5-4-2.5s-4 1-4 2.7c0 3.6 8 1.8 8 5.6 0 1.8-2 2.7-4 2.7s-4-.9-4-2.7"/></svg>
+        <span class="tag">Cost</span>
+        <h3>It's expensive</h3>
+        <p>Custom software can run tens or hundreds of thousands of dollars. You need to know you're building the right thing before you spend it.</p>
+      </div>
+      <div class="pain-card">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#C97A1B" stroke-width="1.6"><circle cx="16" cy="16" r="4"/><circle cx="16" cy="16" r="9"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4"/></svg>
+        <span class="tag">Focus</span>
+        <h3>It's distracting</h3>
+        <p>You and your team are already busy on existing priorities. You don't want to interrupt progress unless the reward is proven.</p>
+      </div>
+      <div class="pain-card">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#C97A1B" stroke-width="1.6"><circle cx="16" cy="16" r="12"/><path d="M21 11l-6.5 3.5L11 21l6.5-3.5z"/></svg>
+        <span class="tag">Confidence</span>
+        <h3>It's overwhelming</h3>
+        <p>You're excellent at what you do &mdash; technology is a different beast. You want to use it, not become an expert in it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head"><span class="num mono">02</span><h2>What working with us looks like</h2></div>
+    <div class="steps">
+      <div class="step">
+        <div class="dot">1</div>
+        <h3>Schedule a call</h3>
+        <p>A Raika team member gets on the phone with you to help you get clarity, no jargon required.</p>
+      </div>
+      <div class="step">
+        <div class="dot">2</div>
+        <h3>Identify the outcome</h3>
+        <p>We help you clearly define your vision, your constraints, and what success actually looks like.</p>
+      </div>
+      <div class="step">
+        <div class="dot">3</div>
+        <h3>Execute the plan</h3>
+        <p>We dive in together to get the outcome your business actually needs &mdash; nothing more, nothing less.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap why-inner">
+    <blockquote>&ldquo;We understand your pain.&rdquo;</blockquote>
+    <div class="why-copy">
+      <p>Our team has built startups &mdash; our own and other people's &mdash; and helped companies bring new products to market. We've sat exactly where you're sitting: excited about an idea, unsure if it's worth the spend.</p>
+      <p>That experience means you get a straight answer on the business case and the technology case, so you can make a go / no-go decision with actual confidence &mdash; not a sales pitch dressed up as an audit.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="ai-section">
+  <div class="wrap ai-grid">
+    <div class="ai-copy">
+      <div class="section-head"><span class="num mono">03</span><h2>AI changed the cost of building. It didn't change the cost of guessing wrong.</h2></div>
+      <p>AI-assisted development means the actual construction of an app or piece of software is faster and cheaper than it's ever been. That's real, and it's good news for you.</p>
+      <p>But AI is only as good as the instructions you give it. To get a good result, you have to be able to tell it &mdash; clearly and specifically &mdash; exactly what you want built. And you can only do that with confidence once you know two things: that the idea is actually viable, and that there's a real market of people who'd pay for it.</p>
+      <p>That's the part AI can't do for you. It's the part we do first, before a single line of code gets written.</p>
+    </div>
+    <div class="ai-art framed">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <svg viewBox="0 0 420 300" width="100%" height="auto">
+        <!-- cost curve dropping -->
+        <g stroke="#2F6E5E" stroke-width="1.4" fill="none">
+          <path d="M30 60 C 140 70, 220 130, 380 230"/>
+        </g>
+        <text x="30" y="48" font-family="IBM Plex Mono" font-size="10" fill="#2F6E5E">cost to build</text>
+        <text x="300" y="255" font-family="IBM Plex Mono" font-size="10" fill="#2F6E5E" opacity="0.8">with AI</text>
+
+        <!-- axis -->
+        <line x1="30" y1="20" x2="30" y2="245" stroke="#1B2A4A" stroke-opacity="0.3" stroke-width="1"/>
+        <line x1="30" y1="245" x2="395" y2="245" stroke="#1B2A4A" stroke-opacity="0.3" stroke-width="1"/>
+
+        <!-- gate marker: validation required before curve starts dropping meaningfully -->
+        <line x1="120" y1="20" x2="120" y2="245" stroke="#C97A1B" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <rect x="86" y="4" width="68" height="18" rx="2" fill="#C97A1B"/>
+        <text x="93" y="17" font-family="IBM Plex Mono" font-size="9.5" fill="#F3F4F0">VALIDATE</text>
+        <text x="128" y="238" font-family="IBM Plex Mono" font-size="9.5" fill="#C97A1B">gate</text>
+      </svg>
+      <div class="caption-row"><span>fig. 02 &mdash; why the gate still matters</span><span>output: what to tell the AI</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="verticals" id="content">
+  <div class="wrap">
+    <div class="section-head"><span class="num mono">04</span><h2>Two shows, one obsession: what actually works</h2></div>
+    <div class="vert-grid">
+      <div class="vert-card">
+        <div class="kicker">Tech</div>
+        <h3>The Raika Show</h3>
+        <p>Product, engineering, and the Startup Therapy Couch&trade; &mdash; honest talk about what it actually takes to ship something people want.</p>
+        <a href="theraikashow/index.html">Browse the show &rarr;</a>
+      </div>
+      <div class="vert-card">
+        <div class="kicker">Business</div>
+        <h3>Incubate This!</h3>
+        <p>Founders, funding, and product-market fit &mdash; interviews and lessons from people building real companies right now.</p>
+        <a href="#">Browse the show &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sub-row">
+      <h3>Get new episodes and posts in your inbox &mdash; no spam, unsubscribe any time.</h3>
+      <form class="sub-form" onsubmit="return false;">
+        <input type="email" placeholder="you@company.com">
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; Raika Technologies</span>
+      <span>Denver, CO</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

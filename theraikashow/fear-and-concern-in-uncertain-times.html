@@ -1,0 +1,329 @@
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Startup Therapy Couch™: Fear and Concern in Uncertain Times &mdash; Raika Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #1B2A4A;
+    --paper: #F3F4F0;
+    --paper-dim: #E8E9E3;
+    --paper-teal: #EBF0EC;
+    --amber: #E2932E;
+    --amber-dark: #C97A1B;
+    --teal: #2F6E5E;
+    --line: rgba(27,42,74,0.14);
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle, rgba(27,42,74,0.08) 1px, transparent 1.2px) 0 0/22px 22px,
+      var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .corner{ position:absolute; width:16px; height:16px; opacity:0.55; }
+  .corner.tl{ top:0; left:0; border-top:1.5px solid var(--ink); border-left:1.5px solid var(--ink); }
+  .corner.tr{ top:0; right:0; border-top:1.5px solid var(--ink); border-right:1.5px solid var(--ink); }
+  .corner.bl{ bottom:0; left:0; border-bottom:1.5px solid var(--ink); border-left:1.5px solid var(--ink); }
+  .corner.br{ bottom:0; right:0; border-bottom:1.5px solid var(--ink); border-right:1.5px solid var(--ink); }
+  .framed{ position:relative; }
+  h1,h2,h3,.display{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .mono{ font-family: 'IBM Plex Mono', monospace; }
+  a{ color: inherit; }
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  /* NAV */
+  header{
+    position: sticky; top:0; z-index: 20;
+    background: rgba(243,244,240,0.88);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .navrow{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 0;
+  }
+  .logo{ display:flex; align-items:center; }
+  .logo img{ height: 52px; width:auto; display:block; }
+  nav ul{ list-style:none; display:flex; gap:28px; margin:0; padding:0; font-family:'Space Grotesk',sans-serif; font-size:14px;}
+  nav a{ text-decoration:none; opacity:0.75; transition:opacity .15s; }
+  nav a:hover{ opacity:1; }
+  .cta-btn{
+    display:inline-block;
+    background: var(--ink);
+    color: var(--paper) !important;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding: 11px 20px;
+    border-radius: 3px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition: background .15s;
+  }
+  .cta-btn:hover{ background: var(--amber-dark); }
+
+  /* HERO */
+  .hero{ padding: 70px 0 70px; }
+  .hero-grid{ display:grid; grid-template-columns: 1fr 0.9fr; gap:50px; align-items:center; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--amber-dark);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero h1{
+    font-size: 46px;
+    line-height: 1.1;
+  }
+  .hero p.lede{
+    font-size: 18px;
+    max-width: 500px;
+    margin-top: 20px;
+    color: #3a4a68;
+  }
+  .hero-ctas{ margin-top: 32px; display:flex; gap:16px; align-items:center; }
+  .ghost-link{ font-family:'Space Grotesk',sans-serif; font-size:14px; text-decoration:underline; text-underline-offset:4px; opacity:0.7;}
+
+  /* hero illustration panel */
+  .hero-art{
+    position:relative;
+    border:1px solid var(--line);
+    background: rgba(255,255,255,0.4);
+    padding: 18px;
+    border-radius: 4px;
+  }
+  .hero-art .caption-row{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace; font-size:11px;
+    text-transform:uppercase; letter-spacing:0.05em;
+    color: var(--ink); opacity:0.55; margin-top:10px;
+  }
+  @media (max-width: 900px){
+    .hero-grid{ grid-template-columns:1fr; }
+  }
+
+  /* PAIN POINTS */
+  .pains{ padding: 60px 0 80px; background: var(--paper-dim); border-top: 2px solid var(--ink); }
+  .section-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:40px; }
+  .section-head .num{ font-family:'IBM Plex Mono',monospace; color: var(--teal); font-size:14px; }
+  .section-head h2{ font-size:28px; }
+  .pain-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:1px; background: var(--line); border:1px solid var(--line); }
+  .pain-card{ background: var(--paper); padding: 32px 28px; }
+  .pain-card svg{ width:30px; height:30px; }
+  .pain-card .tag{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--amber-dark); text-transform:uppercase; letter-spacing:0.06em; margin-top:14px; display:block;}
+  .pain-card h3{ font-size:20px; margin-top:10px; margin-bottom:10px; font-weight:600;}
+  .pain-card p{ font-size:15px; color:#3a4a68; margin:0;}
+
+  /* PROCESS */
+  .process{ padding: 70px 0 90px; background: var(--ink); color: var(--paper); }
+  .process .section-head h2{ color: var(--paper); }
+  .process .section-head .num{ color: var(--amber); }
+  .steps{ display:grid; grid-template-columns: repeat(3,1fr); gap:40px; position:relative; }
+  .step{ position:relative; }
+  .step{ position:relative; }
+  .step .dot{
+    width:40px; height:40px; border-radius:50%;
+    background: var(--amber); color: var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:15px;
+    margin-bottom: 22px; position:relative; z-index:2;
+  }
+  .step h3{ font-size:19px; margin-bottom:8px; }
+  .step p{ font-size:14.5px; color: rgba(243,244,240,0.72); margin:0; }
+
+  /* WHY */
+  .why{ padding: 80px 0; }
+  .why-inner{ display:grid; grid-template-columns: 1fr 1.3fr; gap:56px; align-items:start; }
+  .why blockquote{
+    margin:0; font-size:24px; line-height:1.4; font-weight:500;
+    border-left: 3px solid var(--amber); padding-left: 22px;
+  }
+  .why-copy p{ font-size:16px; color:#3a4a68; }
+
+  /* section seams: real background bands instead of thin rules */
+  .band-seam{ border-top: 2px solid var(--ink); }
+
+  /* AI SECTION */
+  .ai-section{ padding: 70px 0 80px; background: var(--paper-dim); border-top: 2px solid var(--ink); }
+  .ai-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap:56px; align-items:center; }
+  .ai-copy .section-head{ margin-bottom:22px; }
+  .ai-copy .section-head h2{ font-size:26px; line-height:1.3; }
+  .ai-copy p{ font-size:16px; color:#3a4a68; margin: 0 0 16px; }
+  .ai-copy p:last-child{ margin-bottom:0; }
+  .ai-art{
+    position:relative;
+    border:1px solid var(--line);
+    background: rgba(255,255,255,0.4);
+    padding: 18px;
+    border-radius: 4px;
+  }
+  .ai-art .caption-row{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace; font-size:11px;
+    text-transform:uppercase; letter-spacing:0.05em;
+    color: var(--ink); opacity:0.55; margin-top:10px;
+  }
+  @media (max-width: 900px){
+    .ai-grid{ grid-template-columns:1fr; }
+  }
+
+  /* CONTENT VERTICALS */
+  .verticals{ padding: 60px 0 90px; background: var(--paper-teal); border-top: 2px solid var(--ink); }
+  .vert-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:24px; }
+  .vert-card{
+    border: 1px solid var(--line);
+    background: var(--paper-dim);
+    padding: 30px;
+    border-radius: 4px;
+  }
+  .vert-card .kicker{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--teal); text-transform:uppercase; letter-spacing:0.05em; }
+  .vert-card h3{ font-size:22px; margin: 10px 0 12px; }
+  .vert-card p{ font-size:15px; color:#3a4a68; margin:0 0 16px;}
+  .vert-card a{ font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:600; text-decoration:none; color:var(--amber-dark); }
+
+  /* FOOTER / SUBSCRIBE */
+  footer{ background: var(--ink); color: var(--paper); padding: 60px 0 40px; }
+  .sub-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; padding-bottom:40px; border-bottom:1px solid rgba(243,244,240,0.15); margin-bottom:28px;}
+  .sub-row h3{ font-size:22px; max-width:420px; }
+  .sub-form{ display:flex; gap:10px; }
+  .sub-form input{
+    background: transparent; border:1px solid rgba(243,244,240,0.4); color:var(--paper);
+    padding: 12px 14px; font-family:'Source Serif 4',serif; font-size:15px; border-radius:3px; width:240px;
+  }
+  .sub-form input::placeholder{ color: rgba(243,244,240,0.5); }
+  .sub-form button{
+    background: var(--amber); color: var(--ink); border:none; font-family:'Space Grotesk',sans-serif;
+    font-weight:600; padding: 12px 20px; border-radius:3px; cursor:pointer;
+  }
+  .foot-bottom{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:12px; opacity:0.6; flex-wrap:wrap; gap:10px;}
+
+  @media (max-width: 760px){
+    .hero h1{ font-size:36px; }
+    .pain-grid{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:1fr; }
+    .why-inner{ grid-template-columns:1fr; }
+    .vert-grid{ grid-template-columns:1fr; }
+    nav ul{ display:none; }
+    .sub-form{ flex-direction:column; }
+    .sub-form input{ width: 100%; }
+  }
+</style>
+
+<style>
+  .post-hero{ padding: 50px 0 20px; }
+  .post-hero .wrap{ max-width: 760px; }
+  .post-meta-row{ display:flex; align-items:center; gap:14px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--teal); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:18px; }
+  .post-meta-row .sep{ opacity:0.4; }
+  .post-hero h1{ font-size:34px; line-height:1.2; }
+
+  .post-body-section{ padding: 20px 0 70px; }
+  .post-body-section .wrap{ max-width:760px; }
+  .post-embed{
+    aspect-ratio: 16/9; background: var(--ink); border-radius:4px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:34px;
+    position:relative;
+  }
+  .post-embed svg{ width:56px; height:56px; }
+  .post-embed .label{
+    position:absolute; bottom:14px; left:16px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--paper); opacity:0.7; text-transform:uppercase; letter-spacing:0.05em;
+  }
+  .post-content p{ font-size:17.5px; line-height:1.75; color:#28324a; margin: 0 0 22px; }
+  .post-content a{ color:var(--amber-dark); text-decoration:underline; text-underline-offset:3px; }
+
+  .post-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:36px; }
+  .post-tags span{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.03em;
+    color: var(--ink); opacity:0.6; border:1px solid var(--line); padding:5px 10px; border-radius:3px;
+  }
+
+  .post-cta{
+    margin-top:46px; padding:30px; border:1px solid var(--line); background:var(--paper-dim);
+    border-radius:4px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .post-cta p{ margin:0; font-size:16px; max-width:420px; color:#28324a; }
+
+  @media (max-width: 700px){
+    .post-hero h1{ font-size:26px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap navrow">
+    <a href="../index.html" class="logo"><img src="../assets/raika-logo.png" alt="Raika Technologies"></a>
+    <nav><ul>
+      <li><a href="../index.html#process">Process</a></li>
+      <li><a href="../theraikashow/index.html">Blog &amp; Podcast</a></li>
+      <li><a href="../news-press.html">News &amp; Press</a></li>
+      <li><a href="../the-team.html">Team</a></li>
+    </ul></nav>
+    <a class="cta-btn" href="../contact.html">Schedule a Discovery Call</a>
+  </div>
+</header>
+
+<section class="post-hero">
+  <div class="wrap">
+    <div class="post-meta-row">
+      <span>The Raika Show</span><span class="sep">/</span><span>March 18, 2020</span>
+    </div>
+    <h1>The Startup Therapy Couch&trade;: Fear and Concern in Uncertain Times</h1>
+  </div>
+</section>
+
+<section class="post-body-section">
+  <div class="wrap">
+    <div class="post-content">
+      <p>During this uncertain and turbulent time, fear is totally normal and expected. Now, more than ever, you may be questioning the wisdom of going out and pursuing something as risky as a new business or startup.</p>
+      <p>First of all, you are not alone. In a socially conscious way, I highly encourage you to reach out to people in your networks and find other entrepreneurs to talk to. Have conversations with people, hear what's on their mind, say what's on yours, and take heart that we are all in this together.</p>
+      <p>Second, this is one of those times where spending time with people you love (again, in a socially conscious way) is so important. We are being reminded that people are, in fact, everything &mdash; and perhaps this is a reminder of what we have neglected unwittingly in the past.</p>
+      <p>Finally, look for opportunities. There may be problems you are moved to solve that are an entire new business &mdash; one that not only helps others but is more recession-proof simply because it was built during a time of uncertainty. Use your instincts, your ingenuity, and your creativity to keep creating. Not only will the distraction do you good, but you'll have something valuable to take with you out of the darkness when the light returns. (And it will.)</p>
+      <p>As promised, if you'd like to book time to talk with me, ask questions, or just get an unbiased, non-judgmental, objective third-party ear to listen, <a href="../contact.html">click here</a>.</p>
+      <p>Stay healthy, safe, and sane, my friends.</p>
+    </div>
+
+    <div class="post-tags">
+      <span>startup therapy couch</span>
+      <span>entrepreneurship</span>
+      <span>mindset</span>
+      <span>the raika show</span>
+    </div>
+
+    <div class="post-cta">
+      <p>Have an idea you want a straight answer on? Get on a Discovery Call &mdash; no pitch, just clarity.</p>
+      <a class="cta-btn" href="../contact.html">Schedule a Discovery Call</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sub-row">
+      <h3>Get new episodes and posts in your inbox &mdash; no spam, unsubscribe any time.</h3>
+      <form class="sub-form" onsubmit="return false;">
+        <input type="email" placeholder="you@company.com">
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; Raika Technologies</span>
+      <span>Denver, CO</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
